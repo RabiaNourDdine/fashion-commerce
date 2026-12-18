@@ -25,6 +25,7 @@
     "db:demo": "node scripts/load-demo-data.mjs",
     "dev:env": "node scripts/write-local-env.mjs",
     "dev:setup": "supabase start && supabase db reset && node scripts/load-demo-data.mjs && node scripts/write-local-env.mjs",
+    "preview:build": "ln -sfn ../../apps/mobile/node_modules tools/preview/node_modules && cd tools/preview && ./node_modules/.bin/vite build",
     "db:types": "supabase gen types typescript --local --schema public > packages/db-types/src/database.ts && prettier --write packages/db-types/src/database.ts"
   },
   "devDependencies": {

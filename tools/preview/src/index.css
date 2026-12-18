@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@import '@fc/design-system/fonts.css';
+@import '@fc/design-system/tokens.css';
+@source '../../../packages/storefront-ui/src';
+@source '../../../packages/design-system/src';
+@source './';
