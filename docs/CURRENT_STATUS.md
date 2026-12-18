@@ -20,6 +20,7 @@ _Last updated: 2026-12-18_
 - Local Supabase stack (Docker) + pgTAP harness + DB lint.
 - Bundle credential gate (positive and negative tests).
 - E2E: 18/18.
+- GitHub Actions CI: all 3 jobs green (run 50317224860).
 
 ## Incomplete / not started
 
@@ -27,7 +28,6 @@ _Last updated: 2026-12-18_
 - Visual design and real screens (Phases 3–5). Current pages are placeholders.
 - Android icons, splash branding, release signing, AAB (Phase 6).
 - Staging/production environments (Phase 8).
-- First CI run on GitHub: triggered by the Phase 1 push; result to be confirmed.
 
 ## Known issues / limitations
 

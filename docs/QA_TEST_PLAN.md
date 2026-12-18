@@ -17,24 +17,24 @@ Severity levels: Critical · Major · Minor · Cosmetic. A test is reported as p
 
 ## Phase 1 execution report (2026-12-18, local container)
 
-| Test                                                    | Expected          | Actual                                                 | Result  | Evidence                               |
-| ------------------------------------------------------- | ----------------- | ------------------------------------------------------ | ------- | -------------------------------------- |
-| Unit — domain (money, permissions, statuses)            | pass              | 8/8                                                    | PASS    | `pnpm test`                            |
-| Unit — validation (Algerian mobiles, contracts)         | pass              | 16/16                                                  | PASS    | `pnpm test`                            |
-| Unit — i18n (direction, catalogue key parity)           | pass              | 3/3                                                    | PASS    | `pnpm test`                            |
-| Unit — api-client (contract, errors, network)           | pass              | 4/4                                                    | PASS    | `pnpm test`                            |
-| Unit — server (health contract, secret-safe env errors) | pass              | 2/2                                                    | PASS    | `pnpm test`                            |
-| Unit — design-system (placeholder flag)                 | pass              | 1/1                                                    | PASS    | `pnpm test`                            |
-| Lint (11 packages)                                      | 0 errors/warnings | 0                                                      | PASS    | `pnpm lint`                            |
-| Typecheck (11 packages)                                 | 0 errors          | 0                                                      | PASS    | `pnpm typecheck`                       |
-| Production builds (storefront, admin, mobile)           | succeed           | succeed                                                | PASS    | `pnpm build`                           |
-| Bundle credential gate (clean output)                   | no findings       | 0 findings (30 files incl. APK assets)                 | PASS    | `pnpm check:bundles`                   |
-| Bundle credential gate (planted service-role JWT)       | must fail         | failed, exit 1                                         | PASS    | manual negative test                   |
-| E2E storefront/admin/mobile-web (9 tests × 2 viewports) | pass              | 18/18                                                  | PASS    | `pnpm test:e2e`                        |
-| pgTAP harness on local Supabase (Postgres 17)           | pass              | 3/3                                                    | PASS    | `pnpm db:test`                         |
-| DB lint (public schema)                                 | no errors         | none                                                   | PASS    | `pnpm db:lint`                         |
-| Android debug APK                                       | builds            | `app-debug.apk` 4.9 MB, appId/SDK/permissions verified | PASS    | `./gradlew assembleDebug`, apkanalyzer |
-| CI pipeline on GitHub                                   | green             | first run triggered by the Phase 1 push                | PENDING | GitHub Actions                         |
+| Test                                                               | Expected          | Actual                                                 | Result | Evidence                                        |
+| ------------------------------------------------------------------ | ----------------- | ------------------------------------------------------ | ------ | ----------------------------------------------- |
+| Unit — domain (money, permissions, statuses)                       | pass              | 8/8                                                    | PASS   | `pnpm test`                                     |
+| Unit — validation (Algerian mobiles, contracts)                    | pass              | 16/16                                                  | PASS   | `pnpm test`                                     |
+| Unit — i18n (direction, catalogue key parity)                      | pass              | 3/3                                                    | PASS   | `pnpm test`                                     |
+| Unit — api-client (contract, errors, network)                      | pass              | 4/4                                                    | PASS   | `pnpm test`                                     |
+| Unit — server (health contract, secret-safe env errors)            | pass              | 2/2                                                    | PASS   | `pnpm test`                                     |
+| Unit — design-system (placeholder flag)                            | pass              | 1/1                                                    | PASS   | `pnpm test`                                     |
+| Lint (11 packages)                                                 | 0 errors/warnings | 0                                                      | PASS   | `pnpm lint`                                     |
+| Typecheck (11 packages)                                            | 0 errors          | 0                                                      | PASS   | `pnpm typecheck`                                |
+| Production builds (storefront, admin, mobile)                      | succeed           | succeed                                                | PASS   | `pnpm build`                                    |
+| Bundle credential gate (clean output)                              | no findings       | 0 findings (30 files incl. APK assets)                 | PASS   | `pnpm check:bundles`                            |
+| Bundle credential gate (planted service-role JWT)                  | must fail         | failed, exit 1                                         | PASS   | manual negative test                            |
+| E2E storefront/admin/mobile-web (9 tests × 2 viewports)            | pass              | 18/18                                                  | PASS   | `pnpm test:e2e`                                 |
+| pgTAP harness on local Supabase (Postgres 17)                      | pass              | 3/3                                                    | PASS   | `pnpm db:test`                                  |
+| DB lint (public schema)                                            | no errors         | none                                                   | PASS   | `pnpm db:lint`                                  |
+| Android debug APK                                                  | builds            | `app-debug.apk` 4.9 MB, appId/SDK/permissions verified | PASS   | `./gradlew assembleDebug`, apkanalyzer          |
+| CI pipeline on GitHub (3 jobs: quality+e2e, database, Android APK) | green             | all 3 jobs succeeded                                   | PASS   | GitHub Actions run 50317224860 (commit a57200a) |
 
 ## Known defects
 
