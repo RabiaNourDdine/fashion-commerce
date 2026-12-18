@@ -14,7 +14,7 @@ insert into public.categories (id, slug) values ('10000000-0000-0000-0000-000000
 insert into public.products (id, slug, gender, primary_category_id, base_price_minor) values
   ('20000000-0000-0000-0000-000000000001', 'linen-shirt', 'men', '10000000-0000-0000-0000-000000000001', 450000);
 insert into public.product_translations (product_id, locale, name) values ('20000000-0000-0000-0000-000000000001', 'ar', 'قميص');
-update public.products set status = 'published';
+update public.products set status = 'published' where id::text like '20000000-%';
 insert into public.product_variants (id, product_id, sku) values ('30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', 'SHIRT-M');
 select private.apply_movement('30000000-0000-0000-0000-000000000001', private.default_location(), 'receipt', 4, 0, 0, 0, 'test', 'receipt', null);
 insert into private.variant_costs (variant_id, unit_cost_minor) values ('30000000-0000-0000-0000-000000000001', 200000);
@@ -61,6 +61,7 @@ reset role;
 
 -- Expiry of unconfirmed orders (Q10).
 update public.orders set expires_at = now() - interval '1 minute' where id = (select id from o2);
+update public.orders set expires_at = now() + interval '1 hour' where status = 'pending' and id <> (select id from o2);
 select is(private.expire_unconfirmed_orders(), 1, 'one order expired');
 select is((select status::text from public.orders where id = (select id from o2)), 'cancelled', 'expired order is cancelled');
 select is((select count(*)::int from public.inventory_movements where reference_id = (select id from o2) and movement_type = 'release_expired'), 1,
@@ -72,7 +73,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000f2","role":"authenticated","aal":"aal2"}';
 select throws_ok($$ select public.order_transition((select id from o1), 'confirmed') $$, 'P0001', 'invalid_transition: cancelled -> confirmed',
   'a cancelled order cannot be revived');
-select is((select count(*)::int from public.orders), 3, 'customer support can view orders');
+select is((select count(*)::int from public.orders where phone = '+213661111111'), 3, 'customer support can view orders');
 
 -- Private data is unreachable from client roles, even for staff.
 select throws_ok($$ select * from private.order_item_costs $$, '42501', null, 'staff cannot read item costs directly');

@@ -3,6 +3,10 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(18);
 
+-- Isolate from rows other test runs left in a local database (rolled back at the end).
+update public.products set status = 'archived' where status <> 'archived';
+update public.categories set is_active = false;
+
 insert into public.categories (id, slug) values
   ('10000000-0000-0000-0000-000000000001', 'women'),
   ('10000000-0000-0000-0000-000000000002', 'dresses');
@@ -17,7 +21,8 @@ insert into public.product_translations (product_id, locale, name) values
   ('20000000-0000-0000-0000-000000000001', 'ar', 'فستان حرير'), ('20000000-0000-0000-0000-000000000001', 'en', 'Silk dress'),
   ('20000000-0000-0000-0000-000000000002', 'ar', 'معطف صوف'), ('20000000-0000-0000-0000-000000000002', 'en', 'Wool coat'),
   ('20000000-0000-0000-0000-000000000003', 'ar', 'مسودة');
-update public.products set status = 'published' where id <> '20000000-0000-0000-0000-000000000003';
+update public.products set status = 'published'
+  where id in ('20000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000002');
 insert into public.product_options (product_id, option_type_id, position)
   select '20000000-0000-0000-0000-000000000001', id, 1 from public.option_types where key = 'size';
 insert into public.product_variants (id, product_id, sku, price_override_minor) values

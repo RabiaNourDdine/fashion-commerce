@@ -20,7 +20,7 @@ insert into public.products (id, slug, gender, primary_category_id, base_price_m
 insert into public.product_translations (product_id, locale, name) values
   ('20000000-0000-0000-0000-000000000001', 'ar', 'قميص كتان'),
   ('20000000-0000-0000-0000-000000000002', 'ar', 'فستان');
-update public.products set status = 'published';
+update public.products set status = 'published' where id::text like '20000000-%';
 insert into public.product_variants (id, product_id, sku) values
   ('30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', 'SHIRT-M'),
   ('30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'DRESS-S');
@@ -95,7 +95,8 @@ select is((select unit_cost_minor from private.order_item_costs c join public.or
 select is((select product_name from public.order_items where order_id = (select (o ->> 'order_id')::uuid from placed)), 'قميص كتان',
   'line keeps a product-name snapshot');
 select is((select status from public.payments where order_id = (select (o ->> 'order_id')::uuid from placed)), 'pending', 'COD payment pending');
-select is((select count(*)::int from private.outbox_messages where topic = 'order.placed'), 1, 'order.placed written to the outbox');
+select is((select count(*)::int from private.outbox_messages where topic = 'order.placed'
+  and payload ->> 'order_id' = (select o ->> 'order_id' from placed)), 1, 'order.placed written to the outbox');
 select is((select user_id from public.customers where phone = '+213551234567'), null::uuid, 'guest customer is not linked to the anonymous user');
 
 -- Idempotency

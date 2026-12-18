@@ -63,6 +63,8 @@ jobs:
         run: pnpm exec supabase start -x studio,imgproxy,logflare,vector,realtime,edge-runtime,supavisor,mailpit,postgres-meta
       - run: pnpm db:test
       - run: pnpm db:lint
+      - name: Integration tests (concurrency, idempotency)
+        run: pnpm test:integration
       - if: always()
         run: pnpm exec supabase stop --no-backup
 

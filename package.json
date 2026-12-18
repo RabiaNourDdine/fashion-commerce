@@ -20,14 +20,17 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
-    "db:lint": "supabase db lint --schema public,private --fail-on error"
+    "db:lint": "supabase db lint --schema public,private --fail-on error",
+    "test:integration": "vitest run --config tests/integration/vitest.config.mts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
     "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
     "eslint": "9.39.5",
     "globals": "17.15.0",
+    "pg": "8.23.1",
     "prettier": "3.10.3",
     "supabase": "3.7.0",
     "turbo": "2.11.17",
