@@ -79,7 +79,9 @@
       "enabled": true,
       // Specifies an ordered list of seed files to load during db reset.
       // Supports glob patterns relative to supabase directory: "./seeds/*.sql"
-      "sql_paths": ["./seed/reference/*.sql", "./seed/dev/*.sql"],
+      // Demo data (seed/dev) is NOT loaded here, so database tests start clean.
+      // Load it explicitly with `pnpm db:demo` (scripts/load-demo-data.mjs).
+      "sql_paths": ["./seed/reference/*.sql"],
     },
 
     "network_restrictions": {

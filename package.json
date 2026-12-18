@@ -22,6 +22,9 @@
     "db:test": "supabase test db",
     "db:lint": "supabase db lint --schema public,private --fail-on error",
     "test:integration": "vitest run --config tests/integration/vitest.config.mts",
+    "db:demo": "node scripts/load-demo-data.mjs",
+    "dev:env": "node scripts/write-local-env.mjs",
+    "dev:setup": "supabase start && supabase db reset && node scripts/load-demo-data.mjs && node scripts/write-local-env.mjs",
     "db:types": "supabase gen types typescript --local --schema public > packages/db-types/src/database.ts && prettier --write packages/db-types/src/database.ts"
   },
   "devDependencies": {

@@ -2479,6 +2479,8 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_dashboard: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_product_create: { Args: { p_input: Json }; Returns: string };
       catalog_v1_categories: { Args: { p_locale?: string }; Returns: Json };
       catalog_v1_product: { Args: { p_locale?: string; p_slug: string }; Returns: Json };
       catalog_v1_products: {
