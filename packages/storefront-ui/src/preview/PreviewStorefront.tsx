@@ -114,7 +114,21 @@ export function PreviewStorefront({
           </div>
           <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
             {SAMPLE_PRODUCTS.map((p) => (
-              <ProductCard key={p.slug} product={p} locale={locale} />
+              <ProductCard
+                key={p.slug}
+                locale={locale}
+                product={{
+                  name: p.name[locale],
+                  href: '#',
+                  kind: p.kind,
+                  colourHexes: p.colours.map((c) => c.hex),
+                  colourNames: p.colours.map((c) => c.name[locale]),
+                  priceMinor: p.priceMinor,
+                  compareAtMinor: p.compareAtMinor,
+                  isNew: p.isNew,
+                  stock: p.stock,
+                }}
+              />
             ))}
           </div>
         </section>

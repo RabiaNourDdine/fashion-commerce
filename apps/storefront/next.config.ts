@@ -11,6 +11,8 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: [
+    '@fc/api-client',
+    '@fc/db-types',
     '@fc/design-system',
     '@fc/domain',
     '@fc/i18n',

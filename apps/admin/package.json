@@ -13,11 +13,14 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@fc/db-types": "workspace:*",
     "@fc/design-system": "workspace:*",
     "@fc/domain": "workspace:*",
     "@fc/i18n": "workspace:*",
     "@fc/server": "workspace:*",
     "@fc/validation": "workspace:*",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.2",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
