@@ -43,3 +43,6 @@ apps/mobile/android/.idea/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# preview tool links to apps/mobile dependencies
+tools/preview/node_modules
