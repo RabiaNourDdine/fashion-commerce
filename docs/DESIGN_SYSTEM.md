@@ -1,23 +1,19 @@
 # Design System
 
-> **Status:** Phase 3. Two visual directions are built and tested. **Waiting for the owner to choose one.** The brand name "Maison Placeholder" is temporary (Q1).
+> **Status:** Phase 3 complete. **The owner chose the "Casbah" direction on 2026-12-18.** The alternative ("Karakou", dark garnet and gold) was removed with its fonts; it remains in git history (commit 9f2b952). The brand name "Maison Placeholder" is temporary (Q1).
 
 ## Where to look
 
-| What                               | Where                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------ |
-| Store sample page (both languages) | storefront `/ar/preview/casbah`, `/ar/preview/karakou`, `/en/preview/…`  |
-| Style guide (all components)       | storefront `/ar/design/casbah`, `/en/design/karakou`, index at `/design` |
-| Admin sample (orders screen)       | admin `/design/casbah`, `/design/karakou`                                |
-| Android app                        | "Design preview" buttons under the placeholder screen                    |
+| What                               | Where                                                       |
+| ---------------------------------- | ----------------------------------------------------------- |
+| Store sample page (both languages) | storefront `/ar/preview/casbah`, `/en/preview/casbah`       |
+| Style guide (all components)       | storefront `/ar/design/casbah`, index at `/[locale]/design` |
+| Admin sample (orders screen)       | admin `/design/casbah`                                      |
+| Android app                        | "Design preview" button under the placeholder screen        |
 
 Every sample page shows a banner saying products, prices and fees are examples.
 
-## The two directions
-
-Both use the same components and layout. Only the tokens and one signature element change.
-
-### A. Casbah (light)
+## Direction: Casbah (light)
 
 Algiers, "the white city": limewashed plaster, Mediterranean blue, arched doorways.
 
@@ -34,47 +30,28 @@ Algiers, "the white city": limewashed plaster, Mediterranean blue, arched doorwa
 - Corners are 2 px.
 - Signature: the product image is framed as an arched doorway.
 
-### B. Karakou (dark)
-
-The Algerian karakou jacket: garnet velvet with gold fetla embroidery.
-
-| Token  | Value     | Name         |
-| ------ | --------- | ------------ |
-| canvas | `#2A0F1A` | garnet night |
-| raised | `#3D1829` | velvet       |
-| ink    | `#F3E6E2` | silk rose    |
-| accent | `#CBA552` | fetla gold   |
-| line   | `#5B2F42` | seam         |
-
-- Type: Amiri (Arabic) and Cormorant Garamond (Latin) for display, Readex Pro for body (Arabic and Latin).
-- Corners are square.
-- Signature: the product image has a gold double frame: one solid line and one dashed "stitch" line.
-
 ## Tokens
 
 - Source files:
-  - `packages/design-system/src/directions.css` holds the values (`--fc-*`) per direction.
+  - `packages/design-system/src/directions.css` holds the values (`--fc-*`).
   - `tokens.css` maps them into Tailwind v4 `@theme`.
 - Colour tokens: `canvas`, `surface`, `raised`, `ink`, `ink-muted`, `line`, `line-strong`, `accent`, `accent-ink`, `accent-soft`, `success(-soft)`, `danger(-soft)`, `warning(-soft)`, `sale`, `focus`.
 - Font tokens: `--font-display` and `--font-sans`.
 - Radius tokens: `control` and `panel`.
 - Type scale: ratio 1.25.
 - Line height: 1.75 for Arabic text (`:lang(ar)`).
-- Contrast: `contrast.test.ts` reads `directions.css` and checks 21 text/background pairs per direction against WCAG AA (4.5:1 for text, 3:1 for large text and borders). This gives 42 checks, all passing.
+- Contrast: `contrast.test.ts` reads `directions.css` and checks 21 text/background pairs against WCAG AA (4.5:1 for text, 3:1 for UI borders and focus rings). All 21 pass.
 
 ## Fonts and licences
 
 All fonts are self-hosted through `@fontsource` packages, version 5.3.1, so no request goes to Google. Only the subsets needed are loaded (Arabic and Latin).
 
-| Font                | Licence | Used by         |
-| ------------------- | ------- | --------------- |
-| Reem Kufi           | OFL 1.1 | Casbah display  |
-| Jost                | OFL 1.1 | Casbah display  |
-| IBM Plex Sans       | OFL 1.1 | Casbah body     |
-| IBM Plex Sans Arab. | OFL 1.1 | Casbah body     |
-| Amiri               | OFL 1.1 | Karakou display |
-| Cormorant Garamond  | OFL 1.1 | Karakou display |
-| Readex Pro          | OFL 1.1 | Karakou body    |
+| Font                | Licence | Used by        |
+| ------------------- | ------- | -------------- |
+| Reem Kufi           | OFL 1.1 | Casbah display |
+| Jost                | OFL 1.1 | Casbah display |
+| IBM Plex Sans       | OFL 1.1 | Casbah body    |
+| IBM Plex Sans Arab. | OFL 1.1 | Casbah body    |
 
 ## Components
 
@@ -110,7 +87,7 @@ All fonts are self-hosted through `@fontsource` packages, version 5.3.1, so no r
 
 ## Accessibility checks (executed)
 
-`tests/e2e/design-system.spec.ts` runs axe-core with WCAG 2.0/2.1 A and AA rules. It covers both directions, Arabic and English, desktop and phone, on:
+`tests/e2e/design-system.spec.ts` runs axe-core with WCAG 2.0/2.1 A and AA rules. It covers Arabic and English, desktop and phone, on:
 
 - the store sample;
 - the style guide;
@@ -122,14 +99,12 @@ It also checks the following behaviour:
 - The display font loaded.
 - The size picker works with the keyboard, and a missing size is reported.
 - Phone-number validation works.
-- Each direction's signature frame is applied.
+- The arched signature frame is applied.
 - The Android bundle opens the preview.
 
 Results are in [QA_TEST_PLAN.md](QA_TEST_PLAN.md).
 
-## After the owner chooses
+## Next
 
-1. Delete the other direction's block and its frame rules from `directions.css`.
-2. Remove the other direction's font packages from `packages/design-system/package.json` and `fonts.css`.
-3. Remove its entry from `DIRECTIONS` and update the contrast and e2e tests.
-4. Keep the preview routes as the living style guide, or remove them before launch (Phase 8).
+- The preview routes stay as the living style guide during development. Remove them, or hide them, before launch (Phase 8).
+- Final brand name and logo (Q1) replace "Maison Placeholder" in `brand.ts`; the tokens do not change.

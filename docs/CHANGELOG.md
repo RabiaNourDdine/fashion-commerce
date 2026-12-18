@@ -4,6 +4,10 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Phase 3 — Design system] — 2026-12-18
 
+### Decided
+
+- The owner chose the **Casbah** direction. Karakou tokens, frame rules, fonts (Amiri, Cormorant Garamond, Readex Pro) and tests were removed; unit tests 74, E2E 36 after removal.
+
 ### Added
 
 - Two proposed visual directions, "Casbah" (light) and "Karakou" (dark), as token sets in `directions.css`, each with one signature image frame.

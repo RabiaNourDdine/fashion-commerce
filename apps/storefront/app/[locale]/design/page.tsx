@@ -2,22 +2,20 @@ import { notFound } from 'next/navigation';
 import { DIRECTIONS, DIRECTION_INFO } from '@fc/design-system';
 import { isLocale } from '@fc/i18n';
 
-export const metadata = { title: 'Design directions' };
+export const metadata = { title: 'Design system' };
 
-/** Phase 3 review index: the two proposed directions, each as a style guide and a store preview. */
+/** Design system index: the chosen direction as a style guide and a store preview. */
 export default async function DesignIndex({ params }: PageProps<'/[locale]/design'>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const ar = locale === 'ar';
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-10 px-6 py-16">
-      <h1 className="fc-display text-4xl">
-        {ar ? 'اتجاهات التصميم المقترحة' : 'Proposed design directions'}
-      </h1>
+      <h1 className="fc-display text-4xl">{ar ? 'نظام التصميم' : 'Design system'}</h1>
       <p className="text-ink-muted">
         {ar
-          ? 'اختر اتجاهاً واحداً. الاتجاه المختار يصبح هوية المتجر والتطبيق.'
-          : 'Choose one direction. The chosen one becomes the identity of the store and the app.'}
+          ? 'الاتجاه المعتمد لهوية المتجر والتطبيق.'
+          : 'The approved direction for the store and the app.'}
       </p>
       <ul className="flex flex-col gap-8">
         {DIRECTIONS.map((d) => (

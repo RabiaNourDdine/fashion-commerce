@@ -1,11 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-// Phase 3 gate: both proposed directions, in Arabic (RTL) and English (LTR), on desktop and
+// Design system checks: the chosen direction, in Arabic (RTL) and English (LTR), on desktop and
 // phone viewports (the two Playwright projects). WCAG 2.1 A/AA rules via axe-core.
 const STORE = 'http://localhost:3000';
 const ADMIN = 'http://localhost:3001';
-const DIRECTIONS = ['casbah', 'karakou'] as const;
+const DIRECTIONS = ['casbah'] as const;
 const LOCALES = ['ar', 'en'] as const;
 
 async function expectNoA11yViolations(page: Page) {
@@ -27,7 +27,7 @@ for (const direction of DIRECTIONS) {
         await expect(page.locator(`[data-direction="${direction}"]`)).toBeVisible();
         await page.evaluate(() => document.fonts.ready);
         const display = await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily);
-        expect(display).toContain(direction === 'casbah' ? 'Jost' : 'Cormorant Garamond');
+        expect(display).toContain('Jost');
         await expectNoA11yViolations(page);
       });
 
@@ -61,7 +61,7 @@ test('product picker works with the keyboard and asks for a size first', async (
 });
 
 test('checkout preview validates the Algerian mobile number', async ({ page }) => {
-  await page.goto(`${STORE}/ar/preview/karakou`);
+  await page.goto(`${STORE}/ar/preview/casbah`);
   const phone = page.getByRole('textbox', { name: 'رقم الهاتف المحمول' }).first();
   await expect(page.getByText('أدخل رقماً يبدأ بـ 05 أو 06 أو 07.')).toBeVisible();
   await phone.fill('0661 23 45 67');
@@ -69,17 +69,11 @@ test('checkout preview validates the Algerian mobile number', async ({ page }) =
   await expect(phone).not.toHaveAttribute('aria-invalid', 'true');
 });
 
-test('arched frame (Casbah) and stitched frame (Karakou) are applied', async ({ page }) => {
+test('the arched (Casbah doorway) frame is applied', async ({ page }) => {
   await page.goto(`${STORE}/en/preview/casbah`);
   const arch = await page
     .locator('.fc-frame')
     .first()
     .evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
   expect(arch).not.toBe('0px');
-  await page.goto(`${STORE}/en/preview/karakou`);
-  const stitch = await page
-    .locator('.fc-frame')
-    .first()
-    .evaluate((el) => getComputedStyle(el, '::after').borderTopStyle);
-  expect(stitch).toBe('solid');
 });

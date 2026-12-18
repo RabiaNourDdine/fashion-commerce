@@ -4,14 +4,14 @@ _Last updated: 2026-12-18_
 
 ## Current phase
 
-**Phase 3 — Design system: complete, waiting for the owner to choose a visual direction (Casbah or Karakou).** Next: Phase 4 (storefront and Android customer screens) after the choice.
+**Phase 3 — Design system: complete. The owner chose the Casbah direction.** Next: Phase 4 (storefront and Android customer screens), waiting for the owner's approval to start.
 
 ## Completed
 
 - Phase 0 discovery and architecture — approved.
 - Phase 1 foundation — approved.
 - Phase 2 database and backend — approved.
-- Phase 3 design system: two directions, components, sample pages for store, admin and Android (see [DESIGN_SYSTEM](DESIGN_SYSTEM.md), [QA report](QA_TEST_PLAN.md)).
+- Phase 3 design system — Casbah direction chosen: tokens, components, sample pages for store, admin and Android (see [DESIGN_SYSTEM](DESIGN_SYSTEM.md), [QA report](QA_TEST_PLAN.md)).
 
 ## Working now (verified locally on 2026-12-18)
 
@@ -19,8 +19,8 @@ _Last updated: 2026-12-18_
 - Pricing, coupons, delivery fees, order placement (guest or signed in), retries without duplicates, stock reservation without overselling (tested with 12 concurrent buyers), status changes with stock effects, auto-expiry, tracking.
 - Catalog read functions for web and Android.
 - Commerce API endpoints: quote, place order, track.
-- Design tokens for two directions, self-hosted fonts, component library, sample pages (examples only, not real products).
-- All gates green: unit 95, pgTAP 82 (Phase 2), integration 4 (Phase 2), E2E 46 with axe accessibility checks, lint, typecheck, builds, bundle credential scan.
+- Casbah design tokens, self-hosted fonts, component library, sample pages (examples only, not real products).
+- All gates green: unit 74, pgTAP 82 (Phase 2), integration 4 (Phase 2), E2E 36 with axe accessibility checks, lint, typecheck, builds, bundle credential scan.
 
 ## Incomplete / not started
 
@@ -46,7 +46,6 @@ _Last updated: 2026-12-18_
 - **Q14 VAT:** are prices tax-inclusive and is the business VAT-registered? Ask the accountant. (Needed before launch.)
 - **Q7 sizes:** confirm the size list for men's/women's clothing and shoes.
 - **69 wilayas:** provide the official list, or approve launching with the 58 until the official data is available.
-- **Visual direction:** Casbah or Karakou (Phase 3 gate).
 - **Q1 brand:** final name and logo. **Q2:** French needed? **Q3:** Arabic as default with `/ar` and `/en` URLs? **Q31:** brands or shops you like visually.
 - **Price display:** "DZD 8,900" or "8 900 DA".
 - Delivery: which carriers, zones and fees (needed in Phase 4 to show real delivery prices).
@@ -54,4 +53,4 @@ _Last updated: 2026-12-18_
 
 ## Next recommended action
 
-Owner chooses the visual direction and answers Q1–Q3 → Phase 4 (storefront and Android customer screens).
+Owner approves Phase 4 and answers Q1–Q3 → Phase 4 (storefront and Android customer screens).

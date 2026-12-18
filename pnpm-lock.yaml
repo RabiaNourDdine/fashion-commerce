@@ -224,22 +224,13 @@ importers:
 
   packages/design-system:
     dependencies:
-      '@fontsource-variable/cormorant-garamond':
-        specifier: 5.3.1
-        version: 5.3.1
       '@fontsource-variable/ibm-plex-sans':
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource-variable/jost':
         specifier: 5.3.1
         version: 5.3.1
-      '@fontsource-variable/readex-pro':
-        specifier: 5.3.1
-        version: 5.3.1
       '@fontsource-variable/reem-kufi':
-        specifier: 5.3.1
-        version: 5.3.1
-      '@fontsource/amiri':
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource/ibm-plex-sans-arabic':
@@ -468,23 +459,14 @@ packages:
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@fontsource-variable/cormorant-garamond@5.3.1':
-    resolution: {integrity: sha512-mcwrbdrss8zp9pRnunmOWJfzKG5ePN2HCkpe+TWYXT5vGx036wfUskaZn/DNQbqzU/9JLWC2J/3xNSsZNGUFeQ==}
-
   '@fontsource-variable/ibm-plex-sans@5.3.1':
     resolution: {integrity: sha512-q1+RXYULMId4Bi579nef8g5v1frmpfniMguOQrVzENha/xDrXlwP2WNl6hkZuNm0lLfHKHIaxVpZX85TKnaoyw==}
 
   '@fontsource-variable/jost@5.3.1':
     resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
 
-  '@fontsource-variable/readex-pro@5.3.1':
-    resolution: {integrity: sha512-tYuNncdsbfN/r/LyeiU7Qytq7TmNsEVBI1sjUPvEvYdUgUxrWYt9HDNWZMZuY9uBluQN2pV3g89U2xzhb1lBWw==}
-
   '@fontsource-variable/reem-kufi@5.3.1':
     resolution: {integrity: sha512-1ZrkTr4Y5hBIh8eEE0tVO1HcCle3Yft8zG7BNyu7+qPARUpTmZW4R/0PT1OXu4vzuDeWJMX7H+kBKjfRQG11MQ==}
-
-  '@fontsource/amiri@5.3.1':
-    resolution: {integrity: sha512-WJyNWpCMseN5D6Mazjw+4uomW6pf5dceZ4s+O8Rgpx1a1wrUxphOltmY9PYvuQWULWPKu5bswfmcX+vD5uRKVQ==}
 
   '@fontsource/ibm-plex-sans-arabic@5.3.1':
     resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
@@ -3258,17 +3240,11 @@ snapshots:
       '@eslint/core': 0.17.0
       levn: 0.4.1
 
-  '@fontsource-variable/cormorant-garamond@5.3.1': {}
-
   '@fontsource-variable/ibm-plex-sans@5.3.1': {}
 
   '@fontsource-variable/jost@5.3.1': {}
 
-  '@fontsource-variable/readex-pro@5.3.1': {}
-
   '@fontsource-variable/reem-kufi@5.3.1': {}
-
-  '@fontsource/amiri@5.3.1': {}
 
   '@fontsource/ibm-plex-sans-arabic@5.3.1': {}
 

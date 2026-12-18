@@ -20,8 +20,8 @@ test.describe('android app bundle (web layer)', () => {
 
   test('opens the shared design preview inside the app bundle', async ({ page }) => {
     await page.goto(APP);
-    await page.getByRole('button', { name: /الكاراكو/ }).click();
-    await expect(page.locator('[data-direction="karakou"]')).toBeVisible();
+    await page.getByRole('button', { name: /القصبة/ }).click();
+    await expect(page.locator('[data-direction="casbah"]')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.getByRole('button', { name: 'رجوع' }).click();
     await expect(page.getByTestId('coming-soon')).toBeVisible();

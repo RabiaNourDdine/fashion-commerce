@@ -78,6 +78,8 @@ CI on GitHub: run 50323288600 (commit dd3e9fa) — all 3 jobs green: quality + E
 
 First axe run found 3 real problems (fixed before this report): unlabelled decorative garment drawings, and `aria-label` on a plain `div` for the loading skeleton. Database tests were not re-run in this phase because no migration changed; CI runs them on every push. Screenshots (RTL and LTR, desktop and phone, device scale 2) were sent to the owner for the direction choice.
 
+**After the owner chose Casbah** (Karakou removed), the full gate was run again: format, lint and typecheck 0 errors; unit 74/74 (design-system contrast 21/21); builds succeed; bundle gate 31 files clean; E2E 36/36 (18 tests × 2 viewports, axe 0 violations).
+
 ## Known defects
 
 None open. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for limitations.

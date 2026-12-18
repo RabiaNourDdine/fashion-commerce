@@ -2,7 +2,7 @@
 
 > **Status:** Core rules decided and implemented (Phase 2) · Detailed design: [PHASE_0_DISCOVERY_REPORT.md](PHASE_0_DISCOVERY_REPORT.md)
 
-On 2026-12-18 the owner accepted the Phase 0 recommendations for Q4–Q6, Q8–Q12, Q15, Q16, Q22 and Q24. Numeric limits live in `public.store_settings` and can be changed without a code release.
+On 2026-12-18 the owner accepted the Phase 0 recommendations for Q4–Q6, Q8–Q12, Q15, Q16, Q22 and Q24. On the same day the owner chose the **Casbah** visual direction (Phase 3 gate; see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)). Numeric limits live in `public.store_settings` and can be changed without a code release.
 
 | Area             | Rule                                                                                                                        | State                                                                |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
