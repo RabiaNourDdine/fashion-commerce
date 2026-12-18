@@ -1,0 +1,27 @@
+{
+  "name": "@fc/storefront-ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Customer-facing components and screens shared by the website and the Android app (ADR-03).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@fc/design-system": "workspace:*",
+    "@fc/i18n": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@fc/config": "workspace:*",
+    "@types/react": "19.3.4",
+    "react": "19.3.1"
+  }
+}

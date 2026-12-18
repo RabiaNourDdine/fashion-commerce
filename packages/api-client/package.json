@@ -1,0 +1,21 @@
+{
+  "name": "@fc/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Typed client for the Commerce API (/api/v1). Used by the storefront's client code and the Android app.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fc/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "@fc/config": "workspace:*"
+  }
+}

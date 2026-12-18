@@ -1,0 +1,39 @@
+{
+  "name": "@fc/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Android shopping app: React SPA bundled into a Capacitor Android project (ADR-03). No secrets, no remote-URL wrapper.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "cap:sync": "cap sync android",
+    "android:debug": "vite build && cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/splash-screen": "9.0.2",
+    "@fc/api-client": "workspace:*",
+    "@fc/design-system": "workspace:*",
+    "@fc/i18n": "workspace:*",
+    "@fc/storefront-ui": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "@fc/config": "workspace:*",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.4"
+  }
+}

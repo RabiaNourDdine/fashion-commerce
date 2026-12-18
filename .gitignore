@@ -1,0 +1,45 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+dist/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+coverage/
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+
+# env & secrets — never commit real values (only .env.example files)
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+
+# supabase local
+supabase/.branches/
+supabase/.temp/
+
+# android (Capacitor-generated build output; the project itself is committed)
+apps/mobile/android/.gradle/
+apps/mobile/android/build/
+apps/mobile/android/app/build/
+apps/mobile/android/local.properties
+apps/mobile/android/.idea/
+*.apk
+*.aab
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

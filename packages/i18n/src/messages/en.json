@@ -1,0 +1,11 @@
+{
+  "common": {
+    "brandTagline": "Curated fashion for men and women",
+    "comingSoon": "The store is under construction",
+    "switchLanguage": "العربية"
+  },
+  "admin": {
+    "title": "Administration",
+    "restricted": "Authorized staff only"
+  }
+}

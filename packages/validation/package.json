@@ -1,0 +1,21 @@
+{
+  "name": "@fc/validation",
+  "version": "0.0.0",
+  "private": true,
+  "description": "zod schemas: the request/response contracts shared by apps, the Commerce API and tests.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@fc/config": "workspace:*"
+  }
+}

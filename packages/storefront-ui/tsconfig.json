@@ -1,0 +1,5 @@
+{
+  "extends": "@fc/config/tsconfig/vite-react.json",
+  "compilerOptions": { "types": [] },
+  "include": ["src/**/*", "*.ts"]
+}

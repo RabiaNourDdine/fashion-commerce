@@ -1,0 +1,24 @@
+{
+  "name": "@fc/design-system",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Design tokens, temporary brand configuration and RTL-aware UI primitives.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@fc/config": "workspace:*",
+    "@types/react": "19.3.4",
+    "react": "19.3.1"
+  }
+}

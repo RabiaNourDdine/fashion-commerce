@@ -1,0 +1,33 @@
+{
+  "name": "@fc/admin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Private administration dashboard. Separate deployment and domain; staff only.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@fc/design-system": "workspace:*",
+    "@fc/domain": "workspace:*",
+    "@fc/i18n": "workspace:*",
+    "@fc/server": "workspace:*",
+    "@fc/validation": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@fc/config": "workspace:*",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.5"
+  }
+}

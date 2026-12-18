@@ -1,0 +1,11 @@
+{
+  "common": {
+    "brandTagline": "أزياء رجالية ونسائية مختارة بعناية",
+    "comingSoon": "المتجر قيد الإنشاء",
+    "switchLanguage": "English"
+  },
+  "admin": {
+    "title": "لوحة الإدارة",
+    "restricted": "مخصصة للموظفين المصرح لهم فقط"
+  }
+}
