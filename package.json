@@ -20,7 +20,7 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
-    "db:lint": "supabase db lint --schema public --fail-on error"
+    "db:lint": "supabase db lint --schema public,private --fail-on error"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
