@@ -2,6 +2,17 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow phases until the first release.
 
+## [Phase 3 — Design system] — 2026-12-18
+
+### Added
+
+- Two proposed visual directions, "Casbah" (light) and "Karakou" (dark), as token sets in `directions.css`, each with one signature image frame.
+- Self-hosted Arabic + Latin fonts (all OFL): Reem Kufi, Jost, IBM Plex Sans (+ Arabic), Amiri, Cormorant Garamond, Readex Pro.
+- Components: buttons, form fields, choice groups, alerts, badges, skeleton, empty state, disclosure, data table, icons; commerce components: price, product card, size/colour/quantity pickers, header, footer, checkout steps, order summary, tracking timeline.
+- Sample pages: store preview and style guide (`/[locale]/preview/[direction]`, `/[locale]/design/[direction]`), admin orders sample (`/design/[direction]`), and a preview in the Android app.
+- Shop copy in Arabic and English; `interpolate()` in `@fc/i18n`.
+- Tests: colour contrast (42), axe accessibility and RTL/LTR checks (E2E now 46). Dev dependency `@axe-core/playwright`.
+
 ## [Phase 2 — Database & backend] — 2026-12-18
 
 ### Added

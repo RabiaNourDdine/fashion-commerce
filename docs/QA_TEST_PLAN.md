@@ -59,6 +59,25 @@ Severity levels: Critical · Major · Minor · Cosmetic. A test is reported as p
 
 CI on GitHub: run 50323288600 (commit dd3e9fa) — all 3 jobs green: quality + E2E, database (pgTAP 82/82, DB lint, integration 4/4), Android debug APK. The APK was built in CI, not locally. No screens use the new endpoints yet (Phase 3), so there are no E2E checkout tests yet.
 
+## Phase 3 execution report (2026-12-18, local container)
+
+| Test                                                                                             | Expected     | Actual          | Result | Evidence                                           |
+| ------------------------------------------------------------------------------------------------ | ------------ | --------------- | ------ | -------------------------------------------------- |
+| Unit — all packages (domain 8, validation 19, i18n 4, api-client 6, server 15, design-system 43) | pass         | 95/95           | PASS   | `pnpm test`                                        |
+| Colour contrast, both directions (21 WCAG AA pairs each)                                         | pass         | 42/42           | PASS   | `contrast.test.ts`                                 |
+| Format, lint and typecheck (11 packages)                                                         | 0 errors     | 0               | PASS   | `pnpm format:check`, `pnpm lint`, `pnpm typecheck` |
+| Production builds (storefront with design/preview pages, admin with design pages, mobile)        | succeed      | succeed         | PASS   | `pnpm build`                                       |
+| Bundle credential gate                                                                           | clean        | 31 files, clean | PASS   | `pnpm check:bundles`                               |
+| axe WCAG 2.1 A/AA — store sample, 2 directions × ar/en × desktop/phone                           | 0 violations | 0               | PASS   | `pnpm test:e2e`                                    |
+| axe WCAG 2.1 A/AA — style guide, 2 directions × ar/en × desktop/phone                            | 0 violations | 0               | PASS   | `pnpm test:e2e`                                    |
+| axe WCAG 2.1 A/AA — admin sample, 2 directions × desktop/phone                                   | 0 violations | 0               | PASS   | `pnpm test:e2e`                                    |
+| RTL/LTR: `dir` attribute and display font per direction                                          | as set       | as set          | PASS   | `pnpm test:e2e`                                    |
+| Size picker by keyboard, missing size reported; phone validation; signature frames               | as described | as described    | PASS   | `pnpm test:e2e`                                    |
+| Android bundle opens the design preview and returns                                              | as described | as described    | PASS   | `pnpm test:e2e`                                    |
+| E2E total (23 tests × 2 viewports, includes the 18 earlier ones)                                 | pass         | 46/46           | PASS   | `pnpm test:e2e`                                    |
+
+First axe run found 3 real problems (fixed before this report): unlabelled decorative garment drawings, and `aria-label` on a plain `div` for the loading skeleton. Database tests were not re-run in this phase because no migration changed; CI runs them on every push. Screenshots (RTL and LTR, desktop and phone, device scale 2) were sent to the owner for the direction choice.
+
 ## Known defects
 
 None open. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for limitations.
