@@ -1,8 +1,4 @@
 @import 'tailwindcss';
+@import '@fc/design-system/fonts.css';
 @import '@fc/design-system/tokens.css';
-
-body {
-  background: var(--color-canvas);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-}
+@source '../../../packages/design-system/src';

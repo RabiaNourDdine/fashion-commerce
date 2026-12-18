@@ -14,7 +14,9 @@
   },
   "dependencies": {
     "@fc/design-system": "workspace:*",
-    "@fc/i18n": "workspace:*"
+    "@fc/domain": "workspace:*",
+    "@fc/i18n": "workspace:*",
+    "@fc/validation": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0"
