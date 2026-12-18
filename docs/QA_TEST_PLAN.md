@@ -57,7 +57,7 @@ Severity levels: Critical · Major · Minor · Cosmetic. A test is reported as p
 | E2E (9 tests × 2 viewports)                                                                     | pass         | 18/18                                                   | PASS   | `pnpm test:e2e`               |
 | pgTAP re-run after integration data exists                                                      | pass         | 82/82                                                   | PASS   | `pnpm db:test`                |
 
-Not executed locally in Phase 2: the Android debug APK build (the CI `android` job builds it on every push). No screens use the new endpoints yet (Phase 3), so there are no E2E checkout tests yet.
+CI on GitHub: run 50323288600 (commit dd3e9fa) — all 3 jobs green: quality + E2E, database (pgTAP 82/82, DB lint, integration 4/4), Android debug APK. The APK was built in CI, not locally. No screens use the new endpoints yet (Phase 3), so there are no E2E checkout tests yet.
 
 ## Known defects
 
