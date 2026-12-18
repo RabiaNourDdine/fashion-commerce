@@ -43,7 +43,8 @@ export function garmentKindFor(
 
 export function ProductCard({ product, locale }: { product: ProductCardData; locale: Locale }) {
   const t = getMessages(locale).shop;
-  const onSale = product.compareAtMinor != null && product.compareAtMinor > product.priceMinor;
+  const onSale =
+    typeof product.compareAtMinor === 'number' && product.compareAtMinor > product.priceMinor;
   return (
     <article className="group flex flex-col gap-3">
       <a href={product.href} className="flex flex-col gap-3 focus-visible:outline-offset-4">

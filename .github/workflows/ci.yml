@@ -48,9 +48,9 @@ jobs:
           retention-days: 7
 
   database:
-    name: Database (local Supabase stack · pgTAP · lint)
+    name: Database (local Supabase stack · pgTAP · lint · full-stack e2e)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -65,6 +65,21 @@ jobs:
       - run: pnpm db:lint
       - name: Integration tests (concurrency, idempotency)
         run: pnpm test:integration
+      - name: Fresh database with the demo store, then local env files (public anon key only)
+        run: pnpm exec supabase db reset && pnpm db:demo && pnpm dev:env
+      - name: Build against the local stack
+        run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Full-stack e2e (store order → admin with 2FA → store)
+        run: pnpm exec playwright test tests/e2e/fullstack.spec.ts --project=desktop
+        env:
+          FULLSTACK: '1'
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-fullstack
+          path: playwright-report/
+          retention-days: 7
       - if: always()
         run: pnpm exec supabase stop --no-backup
 

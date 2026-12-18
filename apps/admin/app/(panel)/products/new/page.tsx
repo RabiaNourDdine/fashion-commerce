@@ -75,13 +75,8 @@ export default async function NewProduct({ searchParams }: PageProps<'/products/
               </option>
             ))}
           </SelectField>
-          <SelectField
-            label={t.products.category}
-            name="category_id"
-            optionalLabel={t.optional}
-            defaultValue=""
-          >
-            <option value="">—</option>
+          <SelectField label={t.products.category} name="category_id" required defaultValue="">
+            <option value="">{t.products.chooseCategory}</option>
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}

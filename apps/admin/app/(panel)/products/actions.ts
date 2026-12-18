@@ -47,9 +47,19 @@ export async function updateProduct(form: FormData) {
       compare_at_price_minor: compare,
       gender: text(form, 'gender') as 'men' | 'women' | 'unisex',
       is_new_arrival: form.get('is_new_arrival') === 'on',
+      ...(text(form, 'category_id') ? { primary_category_id: text(form, 'category_id') } : {}),
     })
     .eq('id', id);
   if (error) done(`/products/${id}`, error);
+  if (text(form, 'category_id')) {
+    const { error: cErr } = await supabase
+      .from('product_categories')
+      .upsert(
+        { product_id: id, category_id: text(form, 'category_id') },
+        { onConflict: 'product_id,category_id', ignoreDuplicates: true },
+      );
+    if (cErr) done(`/products/${id}`, cErr);
+  }
   for (const locale of ['ar', 'en'] as const) {
     const name = text(form, `name_${locale}`);
     const description = text(form, `description_${locale}`) || null;

@@ -2,6 +2,23 @@
 
 _Last updated: 2026-12-18_
 
+## Update 2026-12-18: store and admin connected (local only, not published)
+
+- Store pages live on the real database: home, women, men, all products with search, sort and
+  categories, product, bag (server-priced), checkout (COD, wilaya/commune, home or pickup point),
+  confirmation, order tracking, customer account.
+- Admin: sign-in with mandatory 2FA, permission-filtered sections: dashboard, orders (status and
+  call notes), products (create draft, edit, publish, archive), categories, inventory (receive /
+  adjust through the ledger), customers, delivery rates, discount codes, staff and roles (read
+  only), settings.
+- Verified locally: an order placed in the store is confirmed in the admin and the customer sees
+  the new status; a product created and published in the admin appears in the store
+  (tests/e2e/fullstack.spec.ts).
+- Not done yet: product photos and colours in the admin, staff invitations, real courier and
+  real delivery prices (demo zones), returns, reports, Android app (kept, not developed), online
+  deployment.
+- How to run: docs/LOCAL_DEVELOPMENT.md.
+
 ## Current phase
 
 **Phase 3 — Design system: complete. The owner chose the Casbah direction.** Next: Phase 4 (storefront and Android customer screens), waiting for the owner's approval to start.

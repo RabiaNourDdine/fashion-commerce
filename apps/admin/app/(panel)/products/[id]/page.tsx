@@ -12,7 +12,7 @@ import {
 } from '@fc/design-system';
 import { ActionFeedback } from '../../../../components/Feedback';
 import { PageHeader } from '../../../../components/PageHeader';
-import { nameIn } from '../../../../lib/catalog';
+import { categoryOptions, nameIn } from '../../../../lib/catalog';
 import { dzd, fromMinor } from '../../../../lib/format';
 import { adminText } from '../../../../lib/locale';
 import { requirePermission } from '../../../../lib/session';
@@ -33,6 +33,7 @@ export default async function ProductDetail({ params, searchParams }: PageProps<
     .eq('id', id)
     .maybeSingle();
   if (!p) notFound();
+  const categories = await categoryOptions(supabase, locale);
   const tr = (l: string) => p.product_translations.find((x) => x.locale === l);
   const statusLabel = t.products.status as Record<string, string>;
   const g = t.products.genders as Record<string, string>;

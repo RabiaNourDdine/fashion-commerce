@@ -1,7 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
 import { redirect } from 'next/navigation';
-import { serverSupabase, type Db } from './supabase';
+import { isConfigured, serverSupabase, type Db } from './supabase';
 
 export interface StaffSession {
   supabase: Db;
@@ -16,6 +16,7 @@ export interface StaffSession {
  * session (ADR-07); otherwise the database returns no permissions and refuses every write.
  */
 export const staffSession = cache(async (): Promise<StaffSession> => {
+  if (!isConfigured()) redirect('/login');
   const supabase = await serverSupabase();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect('/login');

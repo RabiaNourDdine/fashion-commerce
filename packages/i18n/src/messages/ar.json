@@ -50,7 +50,8 @@
       "publish_after_create": "أنشئ المنتج كمسودة أولًا ثم انشره.",
       "missing_translation": "النشر يحتاج اسمًا بالعربية.",
       "empty_note": "اكتب نص الملاحظة.",
-      "insufficient_stock": "لا يكفي المخزون لهذا التعديل."
+      "insufficient_stock": "لا يكفي المخزون لهذا التعديل.",
+      "products_published_has_category": "النشر يحتاج فئة. اختر فئة واحفظ ثم انشر."
     },
     "nav": {
       "dashboard": "لوحة القيادة",
@@ -176,7 +177,8 @@
       "details": "التفاصيل",
       "noVariants": "لا توجد متغيرات.",
       "stock": "المخزون",
-      "variantsNote": "إضافة الألوان والصور تأتي في مرحلة لاحقة."
+      "variantsNote": "إضافة الألوان والصور تأتي في مرحلة لاحقة.",
+      "chooseCategory": "اختر الفئة"
     },
     "categories": {
       "intro": "أقسام المتجر التي يتصفح بها الزبائن.",
@@ -271,21 +273,21 @@
       "locked": "مقفل",
       "public": "ظاهر للمتجر",
       "names": {
-        "orders.guest_checkout_enabled": "السماح بالطلب دون حساب",
-        "orders.max_orders_per_phone_per_day": "أقصى عدد طلبات لنفس الهاتف يوميًا",
-        "orders.max_quantity_per_line": "أقصى كمية للقطعة الواحدة",
-        "orders.max_quantity_per_order": "أقصى عدد قطع في الطلب",
-        "orders.phone_confirmation_required": "تأكيد الطلب بالهاتف إلزامي",
-        "orders.unconfirmed_expiry_hours": "إلغاء الطلب غير المؤكد بعد (ساعات)",
-        "orders.number_prefix": "بادئة رقم الطلب",
-        "inventory.costing_method": "طريقة حساب التكلفة",
-        "pricing.coupons_apply_to_sale_items_default": "الخصم يشمل القطع المخفّضة افتراضيًا",
-        "pricing.prices_include_tax": "الأسعار تشمل الضريبة",
-        "returns.exchanges_enabled": "السماح بالاستبدال",
-        "returns.window_days": "مدة الإرجاع (أيام) — لم تُحدَّد",
-        "store.default_country": "البلد",
-        "store.default_currency": "العملة",
-        "store.demo_data": "بيانات تجريبية محمّلة"
+        "orders_guest_checkout_enabled": "السماح بالطلب دون حساب",
+        "orders_max_orders_per_phone_per_day": "أقصى عدد طلبات لنفس الهاتف يوميًا",
+        "orders_max_quantity_per_line": "أقصى كمية للقطعة الواحدة",
+        "orders_max_quantity_per_order": "أقصى عدد قطع في الطلب",
+        "orders_phone_confirmation_required": "تأكيد الطلب بالهاتف إلزامي",
+        "orders_unconfirmed_expiry_hours": "إلغاء الطلب غير المؤكد بعد (ساعات)",
+        "orders_number_prefix": "بادئة رقم الطلب",
+        "inventory_costing_method": "طريقة حساب التكلفة",
+        "pricing_coupons_apply_to_sale_items_default": "الخصم يشمل القطع المخفّضة افتراضيًا",
+        "pricing_prices_include_tax": "الأسعار تشمل الضريبة",
+        "returns_exchanges_enabled": "السماح بالاستبدال",
+        "returns_window_days": "مدة الإرجاع (أيام) — لم تُحدَّد",
+        "store_default_country": "البلد",
+        "store_default_currency": "العملة",
+        "store_demo_data": "بيانات تجريبية محمّلة"
       }
     }
   },

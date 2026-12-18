@@ -50,7 +50,8 @@
       "publish_after_create": "Create the product as a draft first, then publish it.",
       "missing_translation": "Publishing needs an Arabic name.",
       "empty_note": "Write the note text.",
-      "insufficient_stock": "Not enough stock for this change."
+      "insufficient_stock": "Not enough stock for this change.",
+      "products_published_has_category": "Publishing needs a category. Choose one, save, then publish."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -176,7 +177,8 @@
       "details": "Details",
       "noVariants": "No variants.",
       "stock": "Stock",
-      "variantsNote": "Adding colours and photos comes in a later phase."
+      "variantsNote": "Adding colours and photos comes in a later phase.",
+      "chooseCategory": "Choose a category"
     },
     "categories": {
       "intro": "The store categories customers browse by.",
@@ -271,21 +273,21 @@
       "locked": "Locked",
       "public": "Visible to the store",
       "names": {
-        "orders.guest_checkout_enabled": "Allow ordering without an account",
-        "orders.max_orders_per_phone_per_day": "Max orders per phone per day",
-        "orders.max_quantity_per_line": "Max quantity per item",
-        "orders.max_quantity_per_order": "Max pieces per order",
-        "orders.phone_confirmation_required": "Phone confirmation required",
-        "orders.unconfirmed_expiry_hours": "Cancel unconfirmed orders after (hours)",
-        "orders.number_prefix": "Order number prefix",
-        "inventory.costing_method": "Costing method",
-        "pricing.coupons_apply_to_sale_items_default": "Codes apply to sale items by default",
-        "pricing.prices_include_tax": "Prices include tax",
-        "returns.exchanges_enabled": "Allow exchanges",
-        "returns.window_days": "Return window (days), not decided",
-        "store.default_country": "Country",
-        "store.default_currency": "Currency",
-        "store.demo_data": "Demo data loaded"
+        "orders_guest_checkout_enabled": "Allow ordering without an account",
+        "orders_max_orders_per_phone_per_day": "Max orders per phone per day",
+        "orders_max_quantity_per_line": "Max quantity per item",
+        "orders_max_quantity_per_order": "Max pieces per order",
+        "orders_phone_confirmation_required": "Phone confirmation required",
+        "orders_unconfirmed_expiry_hours": "Cancel unconfirmed orders after (hours)",
+        "orders_number_prefix": "Order number prefix",
+        "inventory_costing_method": "Costing method",
+        "pricing_coupons_apply_to_sale_items_default": "Codes apply to sale items by default",
+        "pricing_prices_include_tax": "Prices include tax",
+        "returns_exchanges_enabled": "Allow exchanges",
+        "returns_window_days": "Return window (days), not decided",
+        "store_default_country": "Country",
+        "store_default_currency": "Currency",
+        "store_demo_data": "Demo data loaded"
       }
     }
   },

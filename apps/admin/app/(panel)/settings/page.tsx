@@ -66,7 +66,7 @@ export default async function Settings({ searchParams }: PageProps<'/settings'>)
                 <input type="hidden" name="key" value={s.key} />
                 <input type="hidden" name="type" value={type} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium">{names[s.key] ?? s.key}</p>
+                  <p className="font-medium">{names[s.key.replaceAll('.', '_')] ?? s.key}</p>
                   <p className="text-xs text-ink-muted" dir="ltr">
                     {s.key}
                   </p>
