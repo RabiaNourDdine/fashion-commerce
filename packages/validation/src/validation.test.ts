@@ -3,6 +3,9 @@ import {
   algerianMobileSchema,
   healthResponseSchema,
   idempotencyKeySchema,
+  placeOrderRequestSchema,
+  quoteRequestSchema,
+  trackOrderQuerySchema,
   normalizeAlgerianMobile,
 } from './index';
 
@@ -51,5 +54,44 @@ describe('common contracts', () => {
         time: new Date().toISOString(),
       }).success,
     ).toBe(true);
+  });
+});
+
+describe('checkout schemas', () => {
+  const base = {
+    items: [{ variant_id: '30000000-0000-4000-8000-000000000001', quantity: 1 }],
+    contact: { full_name: ' Amina ', phone: '0661 23 45 67' },
+    address: { region_id: 16, municipality_id: 1601, address_line: 'Rue 1' },
+    shipping_method: 'home',
+    expected_total_minor: 500000,
+  };
+
+  it('normalizes the phone and trims names', () => {
+    const parsed = placeOrderRequestSchema.parse(base);
+    expect(parsed.contact).toEqual({ full_name: 'Amina', phone: '+213661234567' });
+    expect(parsed.channel).toBe('web');
+  });
+
+  it('drops client-sent prices and rejects bad quantities', () => {
+    const parsed = quoteRequestSchema.parse({ ...base, total_minor: 1, unit_price_minor: 1 });
+    expect(parsed).not.toHaveProperty('total_minor');
+    expect(
+      quoteRequestSchema.safeParse({
+        items: [{ variant_id: base.items[0]!.variant_id, quantity: 0 }],
+      }).success,
+    ).toBe(false);
+    expect(placeOrderRequestSchema.safeParse({ ...base, channel: 'admin' }).success).toBe(false);
+  });
+
+  it('validates tracking input', () => {
+    expect(
+      trackOrderQuerySchema.parse({ order_number: ' fc-2026-000001 ', phone: '0551234567' }),
+    ).toEqual({
+      order_number: 'FC-2026-000001',
+      phone: '+213551234567',
+    });
+    expect(
+      trackOrderQuerySchema.safeParse({ order_number: '1', phone: '0551234567' }).success,
+    ).toBe(false);
   });
 });
