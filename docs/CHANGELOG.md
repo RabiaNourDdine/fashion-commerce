@@ -2,7 +2,21 @@
 
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow phases until the first release.
 
-## [Phase 1 — Foundation] — 2026-12-18
+## [Phase 2 — Database & backend] — 2026-12-18
+
+### Added
+
+- Six Supabase migrations: identity and RBAC (28 permissions, 8 roles, MFA-gated staff), audit log, reference data (DZD, 58 wilayas, 1,541 communes, settings), catalog, inventory ledger, customers, carts, shipping zones and rates, coupons, orders, payments (COD), shipments, returns tables, notification outbox, product-media storage.
+- Single SQL pricing engine; idempotent order placement with stock reservation; order status transition table with stock effects; 48 h expiry of unconfirmed orders (pg_cron); tracking by order number + phone.
+- Catalog read contract `catalog_v1_*` (categories, product list with search/filters/sort, product detail, delivery options).
+- Commerce API v1: `POST /api/v1/checkout/quote`, `POST /api/v1/orders`, `GET /api/v1/orders/track`; shared zod contracts; typed client methods; rate-limiter interface.
+- Generated database types (`pnpm db:types`).
+- Tests: 82 pgTAP, 4 integration (concurrency, idempotency, API end-to-end, RLS via PostgREST), 52 unit tests.
+
+### Changed
+
+- Anonymous sign-ins enabled for guest checkout (owner decision Q8).
+- `db:lint` also checks the `private` schema; CI runs the integration tests.
 
 ### Added
 

@@ -1,5 +1,5 @@
 -- =============================================================================
--- 0006 Catalog read contract v1 (ADR-13) and product-media storage.
+-- 0006 Catalog read contract v1 (ADR-12) and product-media storage.
 -- Clients (web, Android) never read catalog tables directly: they call these
 -- versioned functions, which return only published data and never exact stock
 -- counts, costs or supplier data. A breaking change ships as catalog_v2_*.

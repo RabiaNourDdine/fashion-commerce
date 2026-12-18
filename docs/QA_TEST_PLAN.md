@@ -1,17 +1,17 @@
 # QA Test Plan & Report
 
-> **Status:** Phase 1 results recorded · **Finalized in:** living document · Detailed design: [PHASE_0_DISCOVERY_REPORT.md](PHASE_0_DISCOVERY_REPORT.md)
+> **Status:** Phase 1 and Phase 2 results recorded · **Finalized in:** living document · Detailed design: [PHASE_0_DISCOVERY_REPORT.md](PHASE_0_DISCOVERY_REPORT.md)
 
 ## Test layers
 
-| Layer                                           | Tool                                     | Location                                         | Runs in             |
-| ----------------------------------------------- | ---------------------------------------- | ------------------------------------------------ | ------------------- |
-| Unit                                            | Vitest 5                                 | `packages/*/src/**/*.test.ts`                    | `pnpm test`, CI     |
-| Database (functions, constraints, RLS per role) | pgTAP via `supabase test db`             | `supabase/tests/`                                | `pnpm db:test`, CI  |
-| Integration (API + DB)                          | Vitest against local stack               | `tests/integration/`                             | Phase 2             |
-| E2E                                             | Playwright (desktop + Pixel 7 viewports) | `tests/e2e/`                                     | `pnpm test:e2e`, CI |
-| Security                                        | bundle scan, RLS suites, HTTP suites     | `scripts/`, `supabase/tests/`, `tests/security/` | CI                  |
-| Android                                         | debug APK build in CI; emulator matrix   | `.github/workflows/ci.yml`                       | Phase 6             |
+| Layer                                           | Tool                                     | Location                                         | Runs in                     |
+| ----------------------------------------------- | ---------------------------------------- | ------------------------------------------------ | --------------------------- |
+| Unit                                            | Vitest 5                                 | `packages/*/src/**/*.test.ts`                    | `pnpm test`, CI             |
+| Database (functions, constraints, RLS per role) | pgTAP via `supabase test db`             | `supabase/tests/`                                | `pnpm db:test`, CI          |
+| Integration (API + DB)                          | Vitest against local stack               | `tests/integration/`                             | `pnpm test:integration`, CI |
+| E2E                                             | Playwright (desktop + Pixel 7 viewports) | `tests/e2e/`                                     | `pnpm test:e2e`, CI         |
+| Security                                        | bundle scan, RLS suites, HTTP suites     | `scripts/`, `supabase/tests/`, `tests/security/` | CI                          |
+| Android                                         | debug APK build in CI; emulator matrix   | `.github/workflows/ci.yml`                       | Phase 6                     |
 
 Severity levels: Critical · Major · Minor · Cosmetic. A test is reported as passed only if it was executed.
 
@@ -35,6 +35,29 @@ Severity levels: Critical · Major · Minor · Cosmetic. A test is reported as p
 | DB lint (public schema)                                            | no errors         | none                                                   | PASS   | `pnpm db:lint`                                  |
 | Android debug APK                                                  | builds            | `app-debug.apk` 4.9 MB, appId/SDK/permissions verified | PASS   | `./gradlew assembleDebug`, apkanalyzer          |
 | CI pipeline on GitHub (3 jobs: quality+e2e, database, Android APK) | green             | all 3 jobs succeeded                                   | PASS   | GitHub Actions run 50317224860 (commit a57200a) |
+
+## Phase 2 execution report (2026-12-18, local container, local Supabase stack)
+
+| Test                                                                                            | Expected     | Actual                                                  | Result | Evidence                      |
+| ----------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------- | ------ | ----------------------------- |
+| Unit — all packages (domain 8, validation 19, i18n 3, api-client 6, server 15, design 1)        | pass         | 52/52                                                   | PASS   | `pnpm test`                   |
+| Lint and typecheck (11 packages)                                                                | 0 errors     | 0                                                       | PASS   | `pnpm lint`, `pnpm typecheck` |
+| Production builds (storefront with 4 API routes, admin, mobile)                                 | succeed      | succeed                                                 | PASS   | `pnpm build`                  |
+| Bundle credential gate                                                                          | clean        | 30 files, clean                                         | PASS   | `pnpm check:bundles`          |
+| Migrations apply from scratch                                                                   | succeed      | 6/6                                                     | PASS   | `pnpm db:reset`               |
+| pgTAP — checkout, pricing, coupons, limits, idempotency, transitions, COD, history (010)        | pass         | 42/42                                                   | PASS   | `pnpm db:test`                |
+| pgTAP — cancel, expiry, overselling, phone limit, private data, tracking privacy (020)          | pass         | 19/19                                                   | PASS   | `pnpm db:test`                |
+| pgTAP — catalog contract: published only, filters, search ar/en, no counts/costs, storage (030) | pass         | 18/18                                                   | PASS   | `pnpm db:test`                |
+| pgTAP — harness (000)                                                                           | pass         | 3/3                                                     | PASS   | `pnpm db:test`                |
+| DB lint (`public` and `private`)                                                                | no issues    | none                                                    | PASS   | `pnpm db:lint`                |
+| Integration — 12 buyers race for 3 units                                                        | 3 orders     | 3 orders, 9 refused `insufficient_stock`, 3 ledger rows | PASS   | `pnpm test:integration`       |
+| Integration — 8 parallel retries with one idempotency key                                       | 1 order      | 1 order                                                 | PASS   | `pnpm test:integration`       |
+| Integration — API: guest sign-in → quote → order → replay → stale total 409 → tracking 200/404  | as described | as described                                            | PASS   | `pnpm test:integration`       |
+| Integration — RLS through PostgREST: other guest sees no orders; anon refused                   | as described | as described                                            | PASS   | `pnpm test:integration`       |
+| E2E (9 tests × 2 viewports)                                                                     | pass         | 18/18                                                   | PASS   | `pnpm test:e2e`               |
+| pgTAP re-run after integration data exists                                                      | pass         | 82/82                                                   | PASS   | `pnpm db:test`                |
+
+Not executed locally in Phase 2: the Android debug APK build (the CI `android` job builds it on every push). No screens use the new endpoints yet (Phase 3), so there are no E2E checkout tests yet.
 
 ## Known defects
 
