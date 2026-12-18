@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LOCALE, LOCALES, directionOf, getMessages, isLocale } from './index';
+import { DEFAULT_LOCALE, LOCALES, directionOf, getMessages, isLocale, interpolate } from './index';
 
 function keyPaths(value: unknown, prefix = ''): string[] {
   if (value === null || typeof value !== 'object') return [prefix];
@@ -30,5 +30,11 @@ describe('i18n', () => {
         expect(typeof v === 'string' && v.trim().length > 0, `${locale}:${path}`).toBe(true);
       }
     }
+  });
+});
+
+describe('interpolate', () => {
+  it('fills placeholders and keeps unknown ones', () => {
+    expect(interpolate('{count} pieces, {x}', { count: 3 })).toBe('3 pieces, {x}');
   });
 });

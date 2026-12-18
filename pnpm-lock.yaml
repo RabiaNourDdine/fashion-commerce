@@ -8,6 +8,9 @@ importers:
 
   .:
     devDependencies:
+      '@axe-core/playwright':
+        specifier: 4.14.1
+        version: 4.14.1(playwright-core@1.66.1)
       '@eslint/js':
         specifier: 9.39.5
         version: 9.39.5
@@ -220,6 +223,28 @@ importers:
         version: link:../config
 
   packages/design-system:
+    dependencies:
+      '@fontsource-variable/cormorant-garamond':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/ibm-plex-sans':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/jost':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/readex-pro':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/reem-kufi':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/amiri':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/ibm-plex-sans-arabic':
+        specifier: 5.3.1
+        version: 5.3.1
     devDependencies:
       '@fc/config':
         specifier: workspace:*
@@ -264,9 +289,15 @@ importers:
       '@fc/design-system':
         specifier: workspace:*
         version: link:../design-system
+      '@fc/domain':
+        specifier: workspace:*
+        version: link:../domain
       '@fc/i18n':
         specifier: workspace:*
         version: link:../i18n
+      '@fc/validation':
+        specifier: workspace:*
+        version: link:../validation
     devDependencies:
       '@fc/config':
         specifier: workspace:*
@@ -293,6 +324,12 @@ packages:
   '@alloc/quick-lru@5.3.0':
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
+
+  '@axe-core/playwright@4.14.1':
+    resolution: {integrity: sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      playwright-core: '>= 1.0.0'
 
   '@babel/code-frame@7.29.20':
     resolution: {integrity: sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==}
@@ -430,6 +467,27 @@ packages:
   '@eslint/plugin-kit@0.4.1':
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@fontsource-variable/cormorant-garamond@5.3.1':
+    resolution: {integrity: sha512-mcwrbdrss8zp9pRnunmOWJfzKG5ePN2HCkpe+TWYXT5vGx036wfUskaZn/DNQbqzU/9JLWC2J/3xNSsZNGUFeQ==}
+
+  '@fontsource-variable/ibm-plex-sans@5.3.1':
+    resolution: {integrity: sha512-q1+RXYULMId4Bi579nef8g5v1frmpfniMguOQrVzENha/xDrXlwP2WNl6hkZuNm0lLfHKHIaxVpZX85TKnaoyw==}
+
+  '@fontsource-variable/jost@5.3.1':
+    resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
+
+  '@fontsource-variable/readex-pro@5.3.1':
+    resolution: {integrity: sha512-tYuNncdsbfN/r/LyeiU7Qytq7TmNsEVBI1sjUPvEvYdUgUxrWYt9HDNWZMZuY9uBluQN2pV3g89U2xzhb1lBWw==}
+
+  '@fontsource-variable/reem-kufi@5.3.1':
+    resolution: {integrity: sha512-1ZrkTr4Y5hBIh8eEE0tVO1HcCle3Yft8zG7BNyu7+qPARUpTmZW4R/0PT1OXu4vzuDeWJMX7H+kBKjfRQG11MQ==}
+
+  '@fontsource/amiri@5.3.1':
+    resolution: {integrity: sha512-WJyNWpCMseN5D6Mazjw+4uomW6pf5dceZ4s+O8Rgpx1a1wrUxphOltmY9PYvuQWULWPKu5bswfmcX+vD5uRKVQ==}
+
+  '@fontsource/ibm-plex-sans-arabic@5.3.1':
+    resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2999,6 +3057,11 @@ snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
 
+  '@axe-core/playwright@4.14.1(playwright-core@1.66.1)':
+    dependencies:
+      axe-core: 4.14.1
+      playwright-core: 1.66.1
+
   '@babel/code-frame@7.29.20':
     dependencies:
       '@babel/helper-validator-identifier': 7.29.20
@@ -3194,6 +3257,20 @@ snapshots:
     dependencies:
       '@eslint/core': 0.17.0
       levn: 0.4.1
+
+  '@fontsource-variable/cormorant-garamond@5.3.1': {}
+
+  '@fontsource-variable/ibm-plex-sans@5.3.1': {}
+
+  '@fontsource-variable/jost@5.3.1': {}
+
+  '@fontsource-variable/readex-pro@5.3.1': {}
+
+  '@fontsource-variable/reem-kufi@5.3.1': {}
+
+  '@fontsource/amiri@5.3.1': {}
+
+  '@fontsource/ibm-plex-sans-arabic@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

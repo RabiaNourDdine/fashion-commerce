@@ -1,0 +1,100 @@
+/*
+ * Two proposed visual directions (Phase 3). The owner chooses one; the other is deleted.
+ * Default (no attribute) = Casbah.
+ *
+ * Casbah — Algiers "the white city": limewashed plaster, Mediterranean blue, arched doorways.
+ * Karakou — the Algerian karakou jacket: garnet velvet with gold fetla embroidery.
+ */
+:root,
+[data-direction='casbah'] {
+  color-scheme: light;
+  --fc-canvas: #f4f5f1; /* plaster */
+  --fc-surface: #ffffff;
+  --fc-raised: #eaece6;
+  --fc-ink: #17213d; /* indigo ink */
+  --fc-ink-muted: #4e5770;
+  --fc-line: #d6d9d0; /* limestone */
+  --fc-line-strong: #8d93a3;
+  --fc-accent: #2341a0; /* Bahdja blue */
+  --fc-accent-ink: #ffffff;
+  --fc-accent-soft: #e1e7f6;
+  --fc-success: #0e6a5c; /* zellige green */
+  --fc-success-soft: #dcefe9;
+  --fc-danger: #a3262f;
+  --fc-danger-soft: #f7e2e3;
+  --fc-warning: #8a5a00;
+  --fc-warning-soft: #f6ecd6;
+  --fc-sale: #8b2e3a; /* fig */
+  --fc-focus: #2341a0;
+  --fc-font-display: 'Jost Variable', 'Reem Kufi Variable', system-ui, sans-serif;
+  --fc-font-body: 'IBM Plex Sans Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --fc-radius-control: 2px;
+  --fc-radius-panel: 2px;
+  --fc-display-weight: 500;
+}
+
+[data-direction='karakou'] {
+  color-scheme: dark;
+  --fc-canvas: #2a0f1a; /* garnet night */
+  --fc-surface: #331422;
+  --fc-raised: #3d1829; /* velvet */
+  --fc-ink: #f3e6e2; /* silk rose */
+  --fc-ink-muted: #c9adb4; /* dusk */
+  --fc-line: #5b2f42; /* seam */
+  --fc-line-strong: #93687a;
+  --fc-accent: #cba552; /* fetla gold */
+  --fc-accent-ink: #2a0f1a;
+  --fc-accent-soft: #4a2a27;
+  --fc-success: #93d3b8;
+  --fc-success-soft: #20342c;
+  --fc-danger: #ff9e9e;
+  --fc-danger-soft: #4a1c24;
+  --fc-warning: #e9c77c;
+  --fc-warning-soft: #43301b;
+  --fc-sale: #f0b8a8;
+  --fc-focus: #e7c97a;
+  --fc-font-display: 'Cormorant Garamond Variable', 'Amiri', serif;
+  --fc-font-body: 'Readex Pro Variable', system-ui, sans-serif;
+  --fc-radius-control: 0px;
+  --fc-radius-panel: 0px;
+  --fc-display-weight: 600;
+}
+
+/* The one signature element of each direction: how a garment image is framed. */
+.fc-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+:root .fc-frame,
+[data-direction='casbah'] .fc-frame {
+  /* Casbah doorway: a true semicircle on a 3:4 frame (radius = half the width). */
+  border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0;
+}
+[data-direction='karakou'] .fc-frame {
+  border-radius: 0;
+}
+[data-direction='karakou'] .fc-frame::after,
+[data-direction='karakou'] .fc-frame::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+[data-direction='karakou'] .fc-frame::after {
+  inset: 10px;
+  border: 1px solid color-mix(in srgb, var(--fc-accent) 85%, transparent);
+}
+[data-direction='karakou'] .fc-frame::before {
+  inset: 15px;
+  border: 1px dashed color-mix(in srgb, var(--fc-accent) 55%, transparent);
+}
+
+.fc-display {
+  font-family: var(--fc-font-display);
+  font-weight: var(--fc-display-weight);
+  letter-spacing: -0.01em;
+}
+:lang(ar) .fc-display {
+  letter-spacing: 0;
+}
