@@ -17,4 +17,13 @@ test.describe('android app bundle (web layer)', () => {
     await page.goto(APP);
     await expect(page.getByTestId('api-state')).toHaveText('API: not-configured');
   });
+
+  test('opens the shared design preview inside the app bundle', async ({ page }) => {
+    await page.goto(APP);
+    await page.getByRole('button', { name: /الكاراكو/ }).click();
+    await expect(page.locator('[data-direction="karakou"]')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.getByRole('button', { name: 'رجوع' }).click();
+    await expect(page.getByTestId('coming-soon')).toBeVisible();
+  });
 });
